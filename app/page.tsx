@@ -1,6 +1,8 @@
 'use client'
 
 import styled, { keyframes, css } from 'styled-components'
+import { Button as MuiButton, Chip, Stack } from '@mui/material'
+import FavoriteIcon from '@mui/icons-material/Favorite'
 
 const fadeIn = keyframes`
   from {
@@ -36,7 +38,7 @@ const Card = styled.div`
   background: white;
   border-radius: 16px;
   padding: 3rem;
-  max-width: 600px;
+  max-width: 700px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   animation: ${fadeIn} 0.6s ease-out;
 `
@@ -60,7 +62,7 @@ const Description = styled.p`
   animation: ${fadeIn} 0.8s ease-out 0.4s backwards;
 `
 
-const Button = styled.button<{ $primary?: boolean }>`
+const StyledButton = styled.button<{ $primary?: boolean }>`
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
   font-weight: 600;
@@ -102,25 +104,68 @@ const Badge = styled.span`
   animation: ${fadeIn} 0.8s ease-out backwards;
 `
 
+const Section = styled.div`
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #e2e8f0;
+
+  &:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+`
+
+const SectionTitle = styled.h3`
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 1rem;
+`
+
 export default function Home() {
   return (
     <Container>
       <Card>
-        <Badge>styled-components + Next.js SSR</Badge>
-        <Title>SSR Demo</Title>
+        <Badge>styled-components + MUI + Next.js SSR</Badge>
+        <Title>SSR Integration Demo</Title>
         <Description>
-          This page uses styled-components with the Sanity last-resort fork
-          for optimized server-side rendering. All styles are automatically
-          injected during SSR without any registry boilerplate.
+          This page demonstrates styled-components + Material UI integration using
+          the Sanity last-resort fork for optimized SSR. All styles inject automatically
+          without registry boilerplate.
         </Description>
-        <div>
-          <Button $primary onClick={() => alert('Primary button clicked!')}>
-            Primary Action
-          </Button>
-          <Button onClick={() => alert('Secondary button clicked!')}>
-            Secondary
-          </Button>
-        </div>
+
+        <Section>
+          <SectionTitle>styled-components Buttons</SectionTitle>
+          <div>
+            <StyledButton $primary onClick={() => alert('SC Primary clicked!')}>
+              Primary Action
+            </StyledButton>
+            <StyledButton onClick={() => alert('SC Secondary clicked!')}>
+              Secondary
+            </StyledButton>
+          </div>
+        </Section>
+
+        <Section>
+          <SectionTitle>Material UI Components</SectionTitle>
+          <Stack spacing={2} direction="row" sx={{ mb: 2 }}>
+            <MuiButton variant="contained" color="primary">
+              MUI Contained
+            </MuiButton>
+            <MuiButton variant="outlined" color="secondary">
+              MUI Outlined
+            </MuiButton>
+            <MuiButton variant="text" startIcon={<FavoriteIcon />}>
+              With Icon
+            </MuiButton>
+          </Stack>
+          <Stack spacing={1} direction="row">
+            <Chip label="MUI Chip" color="primary" />
+            <Chip label="Clickable" color="secondary" onClick={() => alert('Chip clicked!')} />
+            <Chip label="Deletable" onDelete={() => alert('Deleted!')} />
+          </Stack>
+        </Section>
       </Card>
     </Container>
   )
